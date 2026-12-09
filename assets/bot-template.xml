@@ -1,0 +1,327 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable id="v_runs">Runs</variable>
+    <variable id="v_streak">Streak</variable>
+    <variable id="v_lastparity">LastParity</variable>
+    <variable id="v_digit">CurrentDigit</variable>
+    <variable id="v_parity">CurrentParity</variable>
+  </variables>
+
+  <block type="trade_definition" id="b1" deletable="false" x="0" y="0">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="b2" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">1HZ100V</field>
+        <next>
+          <block type="trade_definition_tradetype" id="b3" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">evenodd</field>
+            <next>
+              <block type="trade_definition_contracttype" id="b4" deletable="false" movable="false">
+                <field name="TYPE_LIST">both</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id="b5" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="b6" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="b7" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">TRUE</field>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="text_print" id="b8">
+        <value name="TEXT">
+          <shadow type="text" id="b9">
+            <field name="TEXT">EVEN/ODD 6-RUN BOT | Volatility 100 (1s) | DEMO ACCOUNT ONLY</field>
+          </shadow>
+        </value>
+        <next>
+          <block type="variables_set" id="b10">
+            <field name="VAR" id="v_runs">Runs</field>
+            <value name="VALUE">
+              <block type="math_number" id="b11"><field name="NUM">0</field></block>
+            </value>
+            <next>
+              <block type="variables_set" id="b12">
+                <field name="VAR" id="v_streak">Streak</field>
+                <value name="VALUE">
+                  <block type="math_number" id="b13"><field name="NUM">0</field></block>
+                </value>
+                <next>
+                  <block type="variables_set" id="b14">
+                    <field name="VAR" id="v_lastparity">LastParity</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="b15"><field name="NUM">-1</field></block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions" id="b16">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" has_first_barrier="false" has_second_barrier="false" has_prediction="false"></mutation>
+        <field name="DURATIONTYPE_LIST">t</field>
+        <value name="DURATION">
+          <shadow type="math_number" id="b17"><field name="NUM">1</field></shadow>
+        </value>
+        <value name="AMOUNT">
+          <shadow type="math_number" id="b18"><field name="NUM">1</field></shadow>
+        </value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="before_purchase" id="b20" x="0" y="700">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="variables_set" id="b21">
+        <field name="VAR" id="v_digit">CurrentDigit</field>
+        <value name="VALUE">
+          <block type="math_round" id="b22">
+            <field name="OP">ROUNDDOWN</field>
+            <value name="NUM">
+              <shadow type="math_number" id="b23"><field name="NUM">3.1</field></shadow>
+              <block type="math_modulo" id="b24">
+                <value name="DIVIDEND">
+                  <shadow type="math_number" id="b25"><field name="NUM">64</field></shadow>
+                  <block type="tick" id="b26"></block>
+                </value>
+                <value name="DIVISOR">
+                  <shadow type="math_number" id="b27"><field name="NUM">10</field></shadow>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="b28">
+            <field name="VAR" id="v_parity">CurrentParity</field>
+            <value name="VALUE">
+              <block type="math_modulo" id="b29">
+                <value name="DIVIDEND">
+                  <shadow type="math_number" id="b30"><field name="NUM">0</field></shadow>
+                  <block type="variables_get" id="b31"><field name="VAR" id="v_digit">CurrentDigit</field></block>
+                </value>
+                <value name="DIVISOR">
+                  <shadow type="math_number" id="b32"><field name="NUM">2</field></shadow>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="controls_if" id="b33">
+                <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+                <value name="IF0">
+                  <block type="logic_compare" id="b34">
+                    <field name="OP">LT</field>
+                    <value name="A">
+                      <block type="variables_get" id="b35"><field name="VAR" id="v_runs">Runs</field></block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="b36"><field name="NUM">6</field></block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="controls_if" id="b37">
+                    <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+                    <value name="IF0">
+                      <block type="logic_compare" id="b38">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="b39"><field name="VAR" id="v_parity">CurrentParity</field></block>
+                        </value>
+                        <value name="B">
+                          <block type="variables_get" id="b40"><field name="VAR" id="v_lastparity">LastParity</field></block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="math_change" id="b41">
+                        <field name="VAR" id="v_streak">Streak</field>
+                        <value name="DELTA">
+                          <shadow type="math_number" id="b42"><field name="NUM">1</field></shadow>
+                        </value>
+                      </block>
+                    </statement>
+                    <statement name="ELSE">
+                      <block type="variables_set" id="b43">
+                        <field name="VAR" id="v_streak">Streak</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="b44"><field name="NUM">1</field></block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="b45">
+                            <field name="VAR" id="v_lastparity">LastParity</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="b46"><field name="VAR" id="v_parity">CurrentParity</field></block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="controls_if" id="b47">
+                        <value name="IF0">
+                          <block type="logic_compare" id="b48">
+                            <field name="OP">GTE</field>
+                            <value name="A">
+                              <block type="variables_get" id="b49"><field name="VAR" id="v_streak">Streak</field></block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="b50"><field name="NUM">3</field></block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="variables_set" id="b51">
+                            <field name="VAR" id="v_streak">Streak</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="b52"><field name="NUM">0</field></block>
+                            </value>
+                            <next>
+                              <block type="notify" id="b53">
+                                <field name="NOTIFICATION_TYPE">info</field>
+                                <field name="NOTIFICATION_SOUND">silent</field>
+                                <value name="MESSAGE">
+                                  <shadow type="text" id="b54"><field name="TEXT">Entry found</field></shadow>
+                                  <block type="text_join" id="b55">
+                                    <mutation items="3"></mutation>
+                                    <value name="ADD0">
+                                      <block type="text" id="b56"><field name="TEXT">ENTRY: digit=</field></block>
+                                    </value>
+                                    <value name="ADD1">
+                                      <block type="variables_get" id="b57"><field name="VAR" id="v_digit">CurrentDigit</field></block>
+                                    </value>
+                                    <value name="ADD2">
+                                      <block type="text" id="b58"><field name="TEXT"> | 3-tick parity streak -&gt; buying the opposite</field></block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="controls_if" id="b59">
+                                    <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+                                    <value name="IF0">
+                                      <block type="logic_compare" id="b60">
+                                        <field name="OP">EQ</field>
+                                        <value name="A">
+                                          <block type="variables_get" id="b61"><field name="VAR" id="v_parity">CurrentParity</field></block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="math_number" id="b62"><field name="NUM">0</field></block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <statement name="DO0">
+                                      <block type="purchase" id="b63"><field name="PURCHASE_LIST">DIGITODD</field></block>
+                                    </statement>
+                                    <statement name="ELSE">
+                                      <block type="purchase" id="b64"><field name="PURCHASE_LIST">DIGITEVEN</field></block>
+                                    </statement>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="text_print" id="b65">
+                    <value name="TEXT">
+                      <shadow type="text" id="b66"><field name="TEXT">Run limit reached - no further trades will be placed.</field></shadow>
+                    </value>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="after_purchase" id="b70" x="760" y="700">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="math_change" id="b71">
+        <field name="VAR" id="v_runs">Runs</field>
+        <value name="DELTA">
+          <shadow type="math_number" id="b72"><field name="NUM">1</field></shadow>
+        </value>
+        <next>
+          <block type="notify" id="b73">
+            <field name="NOTIFICATION_TYPE">info</field>
+            <field name="NOTIFICATION_SOUND">silent</field>
+            <value name="MESSAGE">
+              <shadow type="text" id="b74"><field name="TEXT">Trade finished</field></shadow>
+              <block type="text_join" id="b75">
+                <mutation items="3"></mutation>
+                <value name="ADD0">
+                  <block type="text" id="b76"><field name="TEXT">Trade </field></block>
+                </value>
+                <value name="ADD1">
+                  <block type="variables_get" id="b77"><field name="VAR" id="v_runs">Runs</field></block>
+                </value>
+                <value name="ADD2">
+                  <block type="text" id="b78"><field name="TEXT"> of 6 finished.</field></block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="controls_if" id="b79">
+                <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+                <value name="IF0">
+                  <block type="logic_compare" id="b80">
+                    <field name="OP">LT</field>
+                    <value name="A">
+                      <block type="variables_get" id="b81"><field name="VAR" id="v_runs">Runs</field></block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="b82"><field name="NUM">6</field></block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="trade_again" id="b83"></block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="notify" id="b84">
+                    <field name="NOTIFICATION_TYPE">success</field>
+                    <field name="NOTIFICATION_SOUND">silent</field>
+                    <value name="MESSAGE">
+                      <shadow type="text" id="b85"><field name="TEXT">6 trades complete - bot stopped</field></shadow>
+                    </value>
+                    <next>
+                      <block type="text_print" id="b86">
+                        <value name="TEXT">
+                          <shadow type="text" id="b87"><field name="TEXT">Done: 6 trades placed. Bot stopped. Check the trade table for results.</field></shadow>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

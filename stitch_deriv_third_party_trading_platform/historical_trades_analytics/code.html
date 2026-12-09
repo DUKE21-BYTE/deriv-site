@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historical Trades &amp; Analytics — Deriv Companion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-crimson': '#E11D48',
+        'accent-amber': '#F59E0B',
+        'accent-emerald': '#25B488',
+        'even-digit': '#5AA7E0',
+        'odd-digit': '#C48AE0',
+        'light-primary': '#B80035',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E11D48',
+        'light-on-primary-container': '#FFFAF9',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#006855',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00836C',
+        'light-on-tertiary-container': '#EEFFF7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FE',
+        'light-on-background': '#1A1B20',
+        'light-surface': '#FAF8FE',
+        'light-surface-dim': '#DBD9DF',
+        'light-surface-bright': '#FAF8FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F9',
+        'light-surface-container': '#EFEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B20',
+        'light-surface-variant': '#FFDADA',
+        'light-on-surface-variant': '#5C3F40',
+        'light-outline': '#906F70',
+        'light-outline-variant': '#E5BDBE',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F2F0F6',
+        'light-inverse-primary': '#FFB3B6',
+        'dark-primary': '#FFB3B6',
+        'dark-on-primary': '#68001A',
+        'dark-primary-container': '#E11D48',
+        'dark-on-primary-container': '#FFFAF9',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#74D8BD',
+        'dark-on-tertiary': '#00382D',
+        'dark-tertiary-container': '#00836C',
+        'dark-on-tertiary-container': '#EEFFF7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D0E12',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#0D0E12',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#161820',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#292A2E',
+        'dark-on-surface-variant': '#ABAAB0',
+        'dark-outline': '#77767C',
+        'dark-outline-variant': '#2F3035',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3035',
+        'dark-inverse-primary': '#BE0037',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY TOP SHELL (Identical to Live Analysis & Trade Terminal) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-headline-md">
+            D
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface">Deriv Companion</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Third-party analysis &amp; trading desk</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="#hub" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Hub Home</a>
+          <a href="#analysis" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Analysis &amp; Trade</a>
+          <a href="#markets" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Markets</a>
+          <a href="#bots" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Bots</a>
+          <a href="#signals" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Signals</a>
+          <a href="#reports" aria-current="page" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Reports</a>
+          <a href="#settings" class="px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Settings</a>
+        </nav>
+
+        <!-- Account Mode & Balance -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-xs" role="group" aria-label="Account mode">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container cursor-pointer">Demo</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer">Real</button>
+          </div>
+
+          <div class="flex flex-col px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">DEMO BALANCE</span>
+            <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">USD 10,000.00</span>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="themeToggleBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- PAGE HEADER & FILTERS -->
+      <section aria-label="Analytics header and filters" class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Historical Trades &amp; Analytics</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Order counts, stakes, payout totals, and discipline checks recorded from this browser.</p>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-gutter-md">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-60">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Search ledger</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="ledgerSearch" type="search" placeholder="Market, rule, or ID..." class="w-full pl-9 pr-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md focus:border-accent-crimson focus:ring-1 focus:ring-accent-crimson outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Period</span>
+            <select class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md focus:border-accent-crimson focus:ring-1 focus:ring-accent-crimson outline-none">
+              <option>Last 24 hours</option>
+              <option selected>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>All time</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Mode</span>
+            <select id="modeFilter" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md focus:border-accent-crimson focus:ring-1 focus:ring-accent-crimson outline-none">
+              <option value="all" selected>All modes</option>
+              <option value="Demo">Demo only</option>
+              <option value="Real">Real only</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- TOP KPI SUMMARY ROW (4 equal-height cards) -->
+      <section aria-label="Summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Orders</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">receipt_long</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">142</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">96 manual · 46 automated bot</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Win Rate</span>
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">check_circle</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">56.3%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">80 wins · 62 losses</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Stake</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">payments</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">$218.50</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Avg $1.54 per order (cap $5.00)</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Net P/L</span>
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">trending_up</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">+$24.85</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+11.4% ROI · $243.35 total payout</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ANALYTICS CHARTS ROW -->
+      <section aria-label="Equity curve and contract breakdown" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- CUMULATIVE P/L CURVE (8 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-8 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Cumulative Net P/L Curve</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Realized session progression across last 142 settled 1-tick contracts</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-error dark:text-dark-error tabular-nums">Max DD: -$8.50</span>
+              <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">Best Streak: 6W</span>
+            </div>
+          </header>
+
+          <!-- Clean Inline SVG Equity Chart -->
+          <div class="w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-md">
+            <svg viewBox="0 0 720 200" class="w-full h-48 overflow-visible" role="img" aria-label="Cumulative net profit and loss chart reaching +$24.85">
+              <!-- Horizontal Grid Lines -->
+              <line x1="40" y1="20" x2="700" y2="20" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-dasharray="3 3" stroke-width="1"></line>
+              <line x1="40" y1="75" x2="700" y2="75" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-dasharray="3 3" stroke-width="1"></line>
+              <!-- Zero Baseline -->
+              <line x1="40" y1="130" x2="700" y2="130" stroke="currentColor" class="text-light-outline dark:text-dark-outline" stroke-width="1"></line>
+              <line x1="40" y1="180" x2="700" y2="180" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-dasharray="3 3" stroke-width="1"></line>
+
+              <!-- Y-Axis Labels -->
+              <text x="32" y="24" text-anchor="end" fill="currentColor" class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-[10px]">+$30</text>
+              <text x="32" y="79" text-anchor="end" fill="currentColor" class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-[10px]">+$15</text>
+              <text x="32" y="134" text-anchor="end" fill="currentColor" class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-[10px]">$0</text>
+              <text x="32" y="184" text-anchor="end" fill="currentColor" class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-[10px]">-$10</text>
+
+              <!-- Area Fill -->
+              <path d="M 40 130 L 85 118 L 130 142 L 175 158 L 220 124 L 265 110 L 310 116 L 355 94 L 400 82 L 445 98 L 490 74 L 535 60 L 580 68 L 625 46 L 670 38 L 700 34 L 700 130 Z" fill="currentColor" class="text-accent-emerald opacity-15"></path>
+
+              <!-- Equity Line -->
+              <path d="M 40 130 L 85 118 L 130 142 L 175 158 L 220 124 L 265 110 L 310 116 L 355 94 L 400 82 L 445 98 L 490 74 L 535 60 L 580 68 L 625 46 L 670 38 L 700 34" fill="none" stroke="currentColor" class="text-accent-emerald" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+
+              <!-- Latest Point Marker -->
+              <circle cx="700" cy="34" r="4" fill="currentColor" class="text-accent-emerald"></circle>
+            </svg>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 02</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 05</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 09 (Latest)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PERFORMANCE BY CONTRACT TYPE (4 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Breakdown by Contract</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">7-day net</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Even / Odd -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Even / Odd</span>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">58.1% · +$14.20</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full bg-accent-emerald rounded-full" style="width: 58%"></div>
+              </div>
+            </div>
+
+            <!-- Over / Under -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Over / Under</span>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">55.0% · +$7.85</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full bg-accent-emerald rounded-full" style="width: 55%"></div>
+              </div>
+            </div>
+
+            <!-- Matches / Differs -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Matches / Differs</span>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">61.5% · +$4.10</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full bg-accent-emerald rounded-full" style="width: 62%"></div>
+              </div>
+            </div>
+
+            <!-- Rise / Fall -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Rise / Fall</span>
+                <span class="font-mono text-mono-sm text-light-error dark:text-dark-error tabular-nums">48.0% · -$1.30</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full bg-accent-crimson rounded-full" style="width: 48%"></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Discipline check: <strong class="text-light-on-surface dark:text-dark-on-surface">100%</strong> of orders stayed within the $5.00 stake cap.</p>
+          </footer>
+        </article>
+      </section>
+
+      <!-- HISTORICAL TRADES LEDGER TABLE -->
+      <section aria-label="Historical trades ledger" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Settled Order Ledger</h2>
+          <span id="ledgerCount" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 6 of 142 orders</span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm">
+          <table class="w-full border-collapse text-left" id="tradesTable">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Time</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Mode</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Market</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Contract</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Source / Rule</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Stake</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Payout</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Net</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Contract ID</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr data-mode="Demo" class="trade-row hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">01:58:14</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary">Demo</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">1HZ100V</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">EVEN</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Manual · Even/Odd 3-run</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1.00</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1.90</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">+$0.90</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">258910441</span></td>
+              </tr>
+              <tr data-mode="Demo" class="trade-row hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">01:54:02</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary">Demo</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">R_75</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">OVER 2</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bot · AI_Dual_Trade_OverUnder</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$2.00</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$2.70</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">+$0.70</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">258910118</span></td>
+              </tr>
+              <tr data-mode="Demo" class="trade-row hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">01:49:47</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary">Demo</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">1HZ50V</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">RISE</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Manual · Rise/Fall streak</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1.50</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$0.00</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-error dark:text-dark-error tabular-nums">-$1.50</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">258909804</span></td>
+              </tr>
+              <tr data-mode="Real" class="trade-row hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">01:36:21</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">Real</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">1HZ100V</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">DIFFERS 9</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bot · AI_Straddle_Matches_Differs</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$3.00</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$3.18</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">+$0.18</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">258908912</span></td>
+              </tr>
+              <tr data-mode="Demo" class="trade-row hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">01:28:05</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary">Demo</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">R_25</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">ODD</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bot · deriv_even_odd_6_runs</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1.00</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1.90</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">+$0.90</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">258908301</span></td>
+              </tr>
+              <tr data-mode="Real" class="trade-row hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">01:14:39</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">Real</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">1HZ10V</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">UNDER 7</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Manual · Under after high digits</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$2.50</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$3.38</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">+$0.88</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">258907419</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const htmlEl = document.documentElement;
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          htmlEl.classList.toggle('dark');
+        });
+      }
+
+      const searchInput = document.getElementById('ledgerSearch');
+      const modeFilter = document.getElementById('modeFilter');
+      const rows = document.querySelectorAll('.trade-row');
+      const countEl = document.getElementById('ledgerCount');
+
+      function applyFilters() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const m = modeFilter.value;
+        let visible = 0;
+        rows.forEach(function (row) {
+          const text = row.textContent.toLowerCase();
+          const rowMode = row.dataset.mode;
+          const matchesQuery = !q || text.indexOf(q) !== -1;
+          const matchesMode = m === 'all' || rowMode === m;
+          const show = matchesQuery && matchesMode;
+          row.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        countEl.textContent = 'Showing ' + visible + ' of 142 orders';
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      modeFilter.addEventListener('change', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

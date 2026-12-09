@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deriv Companion — analysis &amp; disciplined trading</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">D</div><div><b>Deriv Companion</b><span>third-party analysis &amp; trading desk</span></div></div>
+    <nav class="tabs" id="nav">
+      <button class="tab active" data-view="markets">Markets</button>
+      <button class="tab" data-view="analysis">Analysis</button>
+      <button class="tab" data-view="trade">Trade</button>
+      <button class="tab" data-view="signals">Signals</button>
+      <button class="tab" data-view="strategies">Strategies</button>
+      <button class="tab" data-view="bots">Bots</button>
+      <button class="tab" data-view="reports">Reports</button>
+      <button class="tab" data-view="cashier">Cashier</button>
+      <button class="tab" data-view="settings">Settings</button>
+      <button class="tab" data-view="about">About</button>
+    </nav>
+    <div class="top-right">
+      <div class="mode"><button class="mode-btn active" data-mode="demo">Demo</button><button class="mode-btn" data-mode="real">Real</button></div>
+      <div class="balance"><small id="balanceLabel">DEMO BALANCE</small><b id="balance">—</b></div>
+      <button class="icon-btn" id="themeBtn" title="Toggle light/dark">◐</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- MARKETS -->
+    <section class="view active" data-view="markets">
+      <div class="page-head"><h1>Markets</h1><p>Pick a synthetic index. Analysis runs locally on live public ticks — no account needed.</p></div>
+      <div class="market-grid" id="marketGrid"></div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section class="view" data-view="analysis">
+      <div class="page-head"><h1>Market analysis</h1><p>Simple rules, measured honestly: adjusted win rate, confidence and payout-adjusted EV.</p></div>
+      <div class="panel price-panel">
+        <div class="controls">
+          <label>Market<select id="sym"></select></label>
+          <label>Ticks<select id="win"><option>50</option><option selected>100</option><option>250</option><option>500</option><option>1000</option></select></label>
+          <label>Run length<select id="conf"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <button class="btn" id="scanAll">Scan all markets</button>
+        </div>
+        <div class="price-row"><div class="big" id="px">—</div><div class="chg" id="chg">—</div><div class="count" id="tickCount">0 ticks</div><span class="pill" id="feedPill">connecting…</span></div>
+      </div>
+      <div class="grid two">
+        <div class="panel" id="decision"><div class="muted">Waiting for ticks…</div></div>
+        <div class="panel"><h2>This market · live profile</h2><div id="profile"></div></div>
+      </div>
+      <div class="panel"><h2>Last-digit percentages</h2><div class="circles" id="circles"></div></div>
+      <div class="panel"><h2>Small-edge scan</h2><p class="tiny">Runs the same rules across every market and ranks what is firing right now by payout-adjusted EV. Nothing here is a prediction.</p><div id="scanResults"></div></div>
+      <div class="panel"><h2>Last 30 digits</h2><div class="tape" id="tape"></div></div>
+    </section>
+
+    <!-- TRADE -->
+    <section class="view" data-view="trade">
+      <div class="page-head"><h1>Trade</h1><p>One-tick digital contracts. Orders go through your backend token, never through this browser.</p></div>
+      <div class="grid two">
+        <div class="panel">
+          <h2>Contract</h2>
+          <div class="seg" id="tradeCats">
+            <button class="seg-btn active" data-cat="eo">Even / Odd</button>
+            <button class="seg-btn" data-cat="rf">Rise / Fall</button>
+            <button class="seg-btn" data-cat="ou">Over / Under</button>
+            <button class="seg-btn" data-cat="md">Matches / Differs</button>
+          </div>
+          <div class="form-grid">
+            <label>Market<select id="tSymbol"></select></label>
+            <label>Side<select id="tSide"><option>EVEN</option><option>ODD</option></select></label>
+            <label>Stake<input id="tStake" type="number" min="0.01" step="0.01" value="1"></label>
+            <label id="tExtraWrap" hidden>Barrier / prediction<input id="tExtra" type="number" step="1"></label>
+          </div>
+          <button class="btn primary wide" id="tBuy">Buy contract</button>
+          <label class="check"><input type="checkbox" id="tConfirm"> I understand this places an order on <b id="tMode">Demo</b></label>
+          <p class="tiny" id="tMsg"></p>
+        </div>
+        <div class="panel">
+          <h2>Account</h2>
+          <div class="info">
+            <div><small>Mode</small><b id="aMode">Demo</b></div>
+            <div><small>Login ID</small><b id="aLogin">—</b></div>
+            <div><small>Currency</small><b id="aCurrency">—</b></div>
+            <div><small>Balance</small><b id="aBalance">—</b></div>
+          </div>
+          <p class="tiny" id="aNote">Configure DERIV_DEMO_TOKEN / DERIV_REAL_TOKEN in your backend environment, then refresh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNALS -->
+    <section class="view" data-view="signals">
+      <div class="page-head"><h1>Signals</h1><p>A log of entry points that passed the filters. Saved in this browser only.</p></div>
+      <div class="panel" id="signalsBox"></div>
+    </section>
+
+    <!-- STRATEGIES -->
+    <section class="view" data-view="strategies">
+      <div class="page-head"><h1>Strategies</h1><p>Save the settings you like. Everything is stored in this browser, not on a server.</p></div>
+      <div class="grid two">
+        <div class="panel"><h2>Saved</h2><div id="strategyBox"></div></div>
+        <div class="panel">
+          <h2>New strategy</h2>
+          <div class="form-grid">
+            <label>Name<input id="sName" placeholder="3-run reversal"></label>
+            <label>Market<select id="sSymbol"></select></label>
+            <label>Rule<select id="sRule"></select></label>
+            <label>Side<select id="sSide"><option>EVEN</option><option>ODD</option><option>RISE</option><option>FALL</option><option>OVER</option><option>UNDER</option><option>MATCHES</option><option>DIFFERS</option></select></label>
+            <label>Stake<input id="sStake" type="number" min="0.01" step="0.01" value="1"></label>
+            <label>Max trades<input id="sMax" type="number" min="1" value="6"></label>
+            <button class="btn wide" id="sSave">Save strategy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTS -->
+    <section class="view" data-view="bots">
+      <div class="page-head"><h1>Bots</h1><p>Bots run in this tab on public ticks. Orders go through your backend token — the token never enters the browser.</p></div>
+
+      <div class="bot-workspace">
+        <div class="panel bot-side">
+          <h2>My bots</h2>
+          <div class="bot-actions">
+            <button class="btn" id="botFromStrategy">New from strategy</button>
+            <button class="btn ghost" id="botImportBtn">Import XML</button>
+            <input type="file" id="botFile" accept=".xml,.json" hidden>
+          </div>
+          <div id="botList"></div>
+        </div>
+
+        <div class="panel bot-canvas">
+          <h2>Workspace</h2>
+          <div id="botBlocks"></div>
+        </div>
+
+        <div class="panel bot-controls">
+          <h2>Controls</h2>
+          <div class="info" id="botStats"></div>
+          <div class="form-grid" style="margin-top:12px">
+            <label>Mode<select id="botMode"><option value="demo">Demo</option><option value="real">Real</option></select></label>
+            <label>Stake<input id="botStake" type="number" min="0.01" step="0.01" value="1"></label>
+            <label>Max trades<input id="botMax" type="number" min="1" value="6"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="botEnable"> I understand this bot will place orders automatically</label>
+          <div class="bot-actions">
+            <button class="btn primary" id="botRun">Run bot</button>
+            <button class="btn ghost" id="botStop" disabled>Stop</button>
+          </div>
+          <p class="tiny" id="botMsg">Select a bot, enable auto-trading, then press Run. Close this tab to stop.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h2>Live log</h2>
+          <div id="botLog" class="bot-log"></div>
+        </div>
+        <div class="panel">
+          <h2>Export / handoff</h2>
+          <label>Saved strategy<select id="botStrategy"></select></label>
+          <button class="btn wide" id="botGen">Generate bot.xml + parameters</button>
+          <div id="botOut"></div>
+          <p class="tiny">You can also load the generated XML back with Import XML.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" data-view="reports">
+      <div class="page-head"><h1>Reports</h1><p>Orders placed from this browser, with simple totals.</p></div>
+      <div class="panel">
+        <div class="info" id="reportStats"></div>
+        <div id="reportTable"></div>
+      </div>
+    </section>
+
+    <!-- CASHIER -->
+    <section class="view" data-view="cashier">
+      <div class="page-head"><h1>Cashier</h1><p>Balances come from the API. Money movement stays on Deriv.</p></div>
+      <div class="panel">
+        <p class="note">Deposits and withdrawals cannot be performed by a third-party site with an API key. Deriv's cashier is an authenticated, regulated flow on Deriv's own domain.</p>
+        <p><a class="btn primary" href="https://app.deriv.com/cashier/deposit" target="_blank" rel="noopener">Open Deriv cashier ↗</a></p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" data-view="settings">
+      <div class="page-head"><h1>Settings</h1><p>Small, understandable controls. Each one says what it does.</p></div>
+      <div class="panel">
+        <h2>Filters</h2>
+        <div class="form-grid">
+          <label title="Minimum past entries before a rule is shown.">Min entries<input id="fN" type="number" value="30"></label>
+          <label title="Statistical confidence that the win rate differs from chance.">Min confidence z<input id="fZ" type="number" step="0.1" value="1"></label>
+          <label title="Minimum edge in percentage points over chance.">Min edge (pts)<input id="fE" type="number" step="0.5" value="0"></label>
+          <label title="Pulls small samples toward chance so lucky streaks do not dominate.">Shrinkage k<input id="fK" type="number" value="40"></label>
+          <label class="check"><input type="checkbox" id="fW" checked> Both halves must be positive</label>
+        </div>
+        <h2 style="margin-top:18px">Payouts (×)</h2>
+        <div class="form-grid">
+          <label>Even/Odd<input class="pay" data-pay="eo" type="number" step="0.01" value="1.9"></label>
+          <label>Rise/Fall<input class="pay" data-pay="rf" type="number" step="0.01" value="1.9"></label>
+          <label>Over/Under<input class="pay" data-pay="ou" type="number" step="0.01" value="1.35"></label>
+          <label>Differs<input class="pay" data-pay="md_diff" type="number" step="0.01" value="1.06"></label>
+          <label>Matches<input class="pay" data-pay="md_match" type="number" step="0.01" value="9.5"></label>
+        </div>
+        <button class="btn wide" id="fSave" style="margin-top:14px">Save settings</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" data-view="about">
+      <div class="page-head"><h1>About this site</h1><p>A discipline and analysis tool, not a prediction machine.</p></div>
+      <div class="panel"><h2>What each feature is for</h2><div id="featureList"></div></div>
+      <div class="panel">
+        <p class="note">Synthetic indices are generated by a random number generator. There is no durable edge to find, but there can be small, short-lived deviations. This tool measures those deviations honestly and refuses to show rules whose past success looks like noise. That is the discipline part: you trade only when the evidence clears your own filters, with a fixed stake and a fixed number of trades.</p>
+        <p class="note">A positive EV here means "better than chance on past ticks at the payout you entered". It is not a forecast. Test on Demo first.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

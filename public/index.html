@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deriv Companion — Obsidian Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Deriv.com-style Obsidian Top Bar -->
+    <header class="topbar">
+      <div class="brand" id="brandHome" title="Go to Hub Home">
+        <div class="brand-mark">D</div>
+        <div class="brand-copy">
+          <strong>Deriv Companion</strong>
+          <span>Obsidian Desk · Quant Terminal</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" id="nav" aria-label="Primary">
+        <button class="nav-tab active" data-view="hub">Hub</button>
+        <button class="nav-tab" data-view="markets">Markets &amp; Scan</button>
+        <button class="nav-tab" data-view="terminal">Terminal</button>
+        <button class="nav-tab" data-view="signals">Signals</button>
+        <button class="nav-tab" data-view="bots">Bots &amp; Strategies</button>
+        <button class="nav-tab" data-view="analytics">Analytics</button>
+        <button class="nav-tab" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="feed-chip" id="topFeedChip">
+          <span class="status-dot" id="topFeedDot"></span>
+          <span id="topFeedText">Connecting…</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Account Mode">
+          <button class="mode-btn active" data-mode="demo">Demo</button>
+          <button class="mode-btn" data-mode="real">Real</button>
+        </div>
+
+        <div class="balance-box">
+          <span class="balance-lbl" id="balanceLabel">DEMO BALANCE</span>
+          <strong class="mono" id="balance">—</strong>
+        </div>
+
+        <button class="icon-btn" id="themeBtn" title="Toggle Dark / Light">◐</button>
+      </div>
+    </header>
+
+    <!-- Live Contract / System Toast Container -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <!-- Main Workspace Container -->
+    <main class="workspace">
+
+      <!-- ==================== 1. HUB HOME ==================== -->
+      <section class="view active" data-view="hub">
+        <div class="page-head">
+          <div>
+            <h1>Trading Desk Overview</h1>
+            <p>Live public tick telemetry, multi-confluence statistical scanning, and backend-isolated execution.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn" id="hubScanBtn">Scan All 10 Markets</button>
+            <button class="btn primary" data-jump="terminal">Open Trade Terminal</button>
+          </div>
+        </div>
+
+        <!-- Auto-Radar Hero Banner -->
+        <div class="panel radar-banner" id="hubRadar">
+          <div class="radar-left">
+            <span class="kicker">AUTO-RADAR · TOP LIVE OPPORTUNITY</span>
+            <h2 id="radarTitle">Scanning synthetic indices…</h2>
+            <p id="radarDesc" class="muted">Click "Scan All 10 Markets" or watch live ticks to rank setups by payout-adjusted EV and confluence score.</p>
+          </div>
+          <div class="radar-right">
+            <div class="score-pill">
+              <small>CONFLUENCE</small>
+              <strong class="mono" id="radarScore">—</strong>
+            </div>
+            <button class="btn primary" id="radarJumpBtn" disabled>Jump to Terminal</button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <div class="panel kpi-card">
+            <span class="kicker">ACCOUNT STATUS</span>
+            <div class="kpi-val mono" id="hubAcctBalance">—</div>
+            <div class="kpi-sub" id="hubAcctMeta">Checking backend token…</div>
+          </div>
+          <div class="panel kpi-card">
+            <span class="kicker">SESSION NET P/L</span>
+            <div class="kpi-val mono" id="hubNetPL">$0.00</div>
+            <div class="kpi-sub" id="hubWL">0 wins · 0 losses</div>
+          </div>
+          <div class="panel kpi-card">
+            <span class="kicker">TILT GUARD &amp; RISK CAP</span>
+            <div class="kpi-val mono" id="hubGuardState">ARMED</div>
+            <div class="kpi-sub" id="hubGuardSub">Max stake $5.00 · 0 loss streak</div>
+          </div>
+          <div class="panel kpi-card">
+            <span class="kicker">ACTIVE BOT ENGINE</span>
+            <div class="kpi-val mono" id="hubBotState">IDLE</div>
+            <div class="kpi-sub" id="hubBotSub">No bot running in tab</div>
+          </div>
+        </div>
+
+        <!-- Quick Launch + Recent Orders -->
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Quick Launch Workspaces</h2>
+            </div>
+            <div class="launch-grid">
+              <button class="launch-card" data-jump="terminal">
+                <strong>Live Analysis &amp; Trade Terminal</strong>
+                <span>DTrader tick chart, 0–9 digit rings &amp; 1-click contract ticket</span>
+              </button>
+              <button class="launch-card" data-jump="markets">
+                <strong>Markets &amp; Small-Edge Scanner</strong>
+                <span>Compare all 10 Volatility indices by EV &amp; z-score</span>
+              </button>
+              <button class="launch-card" data-jump="bots">
+                <strong>Automated Bots &amp; Presets</strong>
+                <span>Import XML bots or launch Fibonacci / 5-tick presets</span>
+              </button>
+              <button class="launch-card" data-jump="analytics">
+                <strong>Historical Trades &amp; Analytics</strong>
+                <span>Audit stakes, win rate, payouts, and session discipline</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Recent Orders</h2>
+              <button class="btn sm ghost" data-jump="analytics">View all</button>
+            </div>
+            <div id="hubRecentOrders" class="muted">No orders executed yet in this browser.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. MARKETS & SCANNER ==================== -->
+      <section class="view" data-view="markets">
+        <div class="page-head">
+          <div>
+            <h1>Markets &amp; Small-Edge Scanner</h1>
+            <p>10 Deriv synthetic indices on public ticks. Click any market to launch in the Terminal or run a cross-market EV scan.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn primary" id="scanAllMarketsBtn">Run Small-Edge Scan</button>
+          </div>
+        </div>
+
+        <div class="market-grid" id="marketGrid"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Cross-Market Small-Edge Scan</h2>
+              <p class="tiny">Evaluates all statistical rules across all 10 markets and ranks currently firing setups by payout-adjusted EV. Past ticks only — not a forecast.</p>
+            </div>
+            <span class="pill" id="scanStatusPill">Ready</span>
+          </div>
+          <div id="scanResults" class="muted">Click "Run Small-Edge Scan" to evaluate all 10 markets.</div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. LIVE ANALYSIS & TRADE TERMINAL ==================== -->
+      <section class="view" data-view="terminal">
+        <!-- DTrader-style Compact Ticker & Filter Bar -->
+        <div class="panel ticker-bar">
+          <div class="ticker-controls">
+            <label>
+              <span>Market</span>
+              <select id="sym"></select>
+            </label>
+            <label>
+              <span>Window</span>
+              <select id="win">
+                <option>50</option>
+                <option selected>100</option>
+                <option>250</option>
+                <option>500</option>
+                <option>1000</option>
+              </select>
+            </label>
+            <label>
+              <span>Run Length</span>
+              <select id="conf">
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select>
+            </label>
+            <button class="btn sm" id="scanFromTerminal">Scan All</button>
+          </div>
+
+          <div class="ticker-readout">
+            <div class="spot-group">
+              <span class="spot-price mono" id="px">—</span>
+              <span class="spot-chg mono" id="chg">—</span>
+            </div>
+            <div class="ticker-meta">
+              <span class="pill" id="regimePill">Analyzing…</span>
+              <span class="pill" id="volPill">Vol: —</span>
+              <span class="mono tiny" id="tickCount">0 ticks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main 12-Col Terminal Grid: Left 8 Cols (Chart + Quant) | Right 4 Cols (DTrader Purchase Ticket) -->
+        <div class="terminal-grid">
+          <div class="terminal-main">
+            <!-- DTrader Live Canvas Chart -->
+            <div class="panel chart-panel">
+              <div class="panel-head compact">
+                <div class="chart-title">
+                  <strong id="chartTitle">Volatility 100 (1s)</strong>
+                  <span class="tiny">Live Spot · Fast MA (5) · Slow MA (15)</span>
+                </div>
+                <div class="legend">
+                  <span><i class="dot-leg spot"></i>Spot</span>
+                  <span><i class="dot-leg fast"></i>MA 5</span>
+                  <span><i class="dot-leg slow"></i>MA 15</span>
+                </div>
+              </div>
+              <canvas id="tickChart" width="840" height="270"></canvas>
+            </div>
+
+            <!-- Multi-Confluence Decision + Market Profile -->
+            <div class="grid-2">
+              <div class="panel" id="decision">
+                <div class="muted">Collecting live ticks (need 25+)…</div>
+              </div>
+              <div class="panel">
+                <div class="panel-head compact">
+                  <h2>Live Market Profile</h2>
+                  <span class="kicker" id="profileSample">—</span>
+                </div>
+                <div id="profile" class="muted">Waiting for ticks…</div>
+              </div>
+            </div>
+
+            <!-- 0-9 Circular Digit Frequency Rings -->
+            <div class="panel">
+              <div class="panel-head compact">
+                <h2>Last-Digit Distribution (0–9)</h2>
+                <div class="legend">
+                  <span><i class="dot-leg even"></i>Even</span>
+                  <span><i class="dot-leg odd"></i>Odd</span>
+                  <span><i class="dot-leg hot"></i>Hot</span>
+                  <span><i class="dot-leg cold"></i>Cold</span>
+                </div>
+              </div>
+              <div class="circles" id="circles"></div>
+            </div>
+
+            <!-- Last 30 Digits Tape -->
+            <div class="panel">
+              <div class="panel-head compact">
+                <h2>Last 30 Digits Tape</h2>
+                <span class="mono tiny" id="paritySplit">Even —% · Odd —%</span>
+              </div>
+              <div class="tape" id="tape"></div>
+            </div>
+          </div>
+
+          <!-- Right Sticky DTrader Order Ticket -->
+          <aside class="terminal-ticket">
+            <div class="panel ticket-panel">
+              <div class="panel-head compact">
+                <h2>Contract Ticket</h2>
+                <span class="pill" id="ticketModePill">DEMO</span>
+              </div>
+
+              <!-- Tilt Guard Alert Banner (hidden unless triggered) -->
+              <div class="guard-banner" id="tiltBanner" hidden>
+                <strong id="tiltTitle">Tilt Guard Active</strong>
+                <span id="tiltDesc">Cooldown active.</span>
+                <button class="btn sm ghost" id="resetTiltBtn">Unlock</button>
+              </div>
+
+              <div class="seg" id="tradeCats">
+                <button class="seg-btn active" data-cat="eo">Even/Odd</button>
+                <button class="seg-btn" data-cat="rf">Rise/Fall</button>
+                <button class="seg-btn" data-cat="ou">Over/Under</button>
+                <button class="seg-btn" data-cat="md">Match/Diff</button>
+              </div>
+
+              <div class="ticket-form">
+                <label>
+                  <span>Market</span>
+                  <select id="tSymbol"></select>
+                </label>
+
+                <div class="row-2">
+                  <label>
+                    <span>Direction / Side</span>
+                    <select id="tSide">
+                      <option>EVEN</option>
+                      <option>ODD</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Duration (Ticks)</span>
+                    <input id="tDuration" type="number" min="1" max="10" value="1" />
+                  </label>
+                </div>
+
+                <div class="row-2">
+                  <label>
+                    <span>Stake (USD)</span>
+                    <input id="tStake" type="number" min="0.35" step="0.10" value="1.00" />
+                  </label>
+                  <label id="tExtraWrap" hidden>
+                    <span>Barrier / Digit</span>
+                    <input id="tExtra" type="number" min="0" max="9" step="1" value="1" />
+                  </label>
+                </div>
+
+                <!-- DTrader Payout Summary Box -->
+                <div class="payout-box">
+                  <div>
+                    <small>EST. PAYOUT</small>
+                    <strong class="mono" id="tEstPayout">$1.90</strong>
+                  </div>
+                  <div>
+                    <small>EST. PROFIT</small>
+                    <strong class="mono pos" id="tEstProfit">+$0.90 (+90%)</strong>
+                  </div>
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="tConfirm" />
+                  <span>Confirm order on <strong id="tMode">Demo</strong> account</span>
+                </label>
+
+                <button class="btn primary wide lg" id="tBuy">Buy Contract</button>
+                <p class="tiny" id="tMsg"></p>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="acct-mini">
+                <div><small>LOGIN ID</small><strong class="mono" id="aLogin">—</strong></div>
+                <div><small>CURRENCY</small><strong class="mono" id="aCurrency">—</strong></div>
+                <div><small>MAX STAKE CAP</small><strong class="mono" id="aCap">$5.00</strong></div>
+                <div><small>LOSS STREAK</small><strong class="mono" id="aStreak">0</strong></div>
+              </div>
+              <p class="tiny muted" id="aNote">Backend token isolated on server. Never exposed to browser.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== 4. SIGNALS & ENTRY LOG ==================== -->
+      <section class="view" data-view="signals">
+        <div class="page-head">
+          <div>
+            <h1>Signals &amp; Entry Log</h1>
+            <p>Audit trail of entry setups that passed your statistical filters in this browser. For discipline review, not a win guarantee.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn sm" id="clearSignalsBtn">Clear Log</button>
+          </div>
+        </div>
+        <div class="panel" id="signalsBox"></div>
+      </section>
+
+      <!-- ==================== 5. AUTOMATED BOTS & STRATEGIES ==================== -->
+      <section class="view" data-view="bots">
+        <div class="page-head">
+          <div>
+            <h1>Automated Bots &amp; Strategies</h1>
+            <p>Load community presets, import Deriv Bot XML, or build custom rules. Bots execute via your backend token while this tab stays open.</p>
+          </div>
+        </div>
+
+        <!-- Live Bot Runner Panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Live Bot Runner</h2>
+              <p class="tiny">Runs on live public ticks in this tab. Orders are sent through <code>/api/trade</code> with backend stake cap + Tilt Guard.</p>
+            </div>
+            <span class="pill" id="botStatusPill">Idle</span>
+          </div>
+
+          <div class="bot-controls">
+            <label>
+              <span>Active Bot</span>
+              <select id="botSelect"></select>
+            </label>
+            <label>
+              <span>Base Stake ($)</span>
+              <input id="botStake" type="number" min="0.35" step="0.10" value="1" />
+            </label>
+            <label>
+              <span>Max Trades</span>
+              <input id="botMax" type="number" min="1" value="15" />
+            </label>
+            <label>
+              <span>Cooldown (sec)</span>
+              <input id="botCooldown" type="number" min="2" value="5" />
+            </label>
+            <div class="bot-btns">
+              <button class="btn primary" id="botStart">Run Bot</button>
+              <button class="btn" id="botStop" disabled>Stop</button>
+              <button class="btn ghost" id="botExportXml">Export XML</button>
+              <label class="btn ghost file-btn">Import XML<input type="file" id="botImportXml" accept=".xml" hidden /></label>
+            </div>
+          </div>
+
+          <div class="bot-stats-bar">
+            <div><small>TRADES</small><strong class="mono" id="bTrades">0</strong></div>
+            <div><small>W / L</small><strong class="mono" id="bWL">0 / 0</strong></div>
+            <div><small>NEXT STAKE</small><strong class="mono" id="bNextStake">$1.00</strong></div>
+            <div><small>SESSION NET</small><strong class="mono" id="bNet">$0.00</strong></div>
+          </div>
+          <div class="bot-log mono" id="botLog">Bot runner idle. Select a preset or import a Deriv Bot XML file.</div>
+        </div>
+
+        <!-- Community Presets -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Community Presets</h2>
+              <p class="tiny">Load a preset to instantly create a configured strategy &amp; bot with risk limits.</p>
+            </div>
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <!-- Custom Strategy Builder + Saved -->
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head compact"><h2>Saved Strategies</h2></div>
+            <div id="strategyBox" class="muted">No saved strategies yet.</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head compact"><h2>Create Custom Strategy</h2></div>
+            <div class="form-grid">
+              <label><span>Name</span><input id="sName" placeholder="e.g. 3-Run Reversal" /></label>
+              <label><span>Market</span><select id="sSymbol"></select></label>
+              <label><span>Rule</span><select id="sRule"></select></label>
+              <label><span>Side</span>
+                <select id="sSide">
+                  <option>EVEN</option><option>ODD</option><option>RISE</option><option>FALL</option>
+                  <option>OVER</option><option>UNDER</option><option>MATCHES</option><option>DIFFERS</option>
+                </select>
+              </label>
+              <label><span>Base Stake ($)</span><input id="sStake" type="number" min="0.35" step="0.10" value="1" /></label>
+              <label><span>Max Trades</span><input id="sMax" type="number" min="1" value="10" /></label>
+            </div>
+            <button class="btn primary wide" id="sSave">Save Strategy &amp; Create Bot</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. HISTORICAL TRADES & ANALYTICS ==================== -->
+      <section class="view" data-view="analytics">
+        <div class="page-head">
+          <div>
+            <h1>Historical Trades &amp; Analytics</h1>
+            <p>Session audit of orders placed from this browser — check sizing, frequency, and discipline.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn sm" id="exportCsvBtn">Export CSV</button>
+            <button class="btn sm ghost" id="clearTradesBtn">Reset History</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="analyticsKpis"></div>
+        <div class="panel" id="tradesBox"></div>
+      </section>
+
+      <!-- ==================== 7. SETTINGS, PAYOUTS & INFO ==================== -->
+      <section class="view" data-view="settings">
+        <div class="page-head">
+          <div>
+            <h1>Settings, Payouts &amp; Risk Guard</h1>
+            <p>Tune statistical filter thresholds, payout multipliers, and Tilt Guard protection. None of these alter market randomness.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head compact"><h2>Statistical Filters &amp; EV</h2></div>
+            <div class="form-grid">
+              <label><span>Min Sample (N)</span><input id="setMinN" type="number" min="5" value="30" /></label>
+              <label><span>Min Z-Score</span><input id="setMinZ" type="number" step="0.1" value="1.0" /></label>
+              <label><span>Min Edge (%)</span><input id="setMinEdge" type="number" step="0.5" value="0" /></label>
+              <label><span>Shrinkage Weight (k)</span><input id="setK" type="number" min="0" value="40" /></label>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="setWf" checked />
+              <span>Require Walk-Forward stability (both halves positive)</span>
+            </label>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact"><h2>Tilt Guard &amp; Session Limits</h2></div>
+            <div class="form-grid">
+              <label><span>Max Consecutive Losses</span><input id="setMaxLossStreak" type="number" min="1" max="10" value="3" /></label>
+              <label><span>Cooldown After Trigger (sec)</span><input id="setTiltCooldown" type="number" min="10" value="60" /></label>
+              <label><span>Session Target Profit ($)</span><input id="setSessionTp" type="number" min="1" step="0.5" value="10" /></label>
+              <label><span>Session Stop Loss ($)</span><input id="setSessionSl" type="number" min="1" step="0.5" value="10" /></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head compact"><h2>Contract Payout Multipliers (Used for EV)</h2></div>
+          <div class="form-grid five">
+            <label><span>Even / Odd</span><input id="payEo" type="number" step="0.01" value="1.90" /></label>
+            <label><span>Rise / Fall</span><input id="payRf" type="number" step="0.01" value="1.90" /></label>
+            <label><span>Over / Under</span><input id="payOu" type="number" step="0.01" value="1.35" /></label>
+            <label><span>Differs</span><input id="payDiff" type="number" step="0.01" value="1.06" /></label>
+            <label><span>Matches</span><input id="payMatch" type="number" step="0.01" value="9.50" /></label>
+          </div>
+          <div class="head-actions" style="margin-top:12px;">
+            <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+            <button class="btn ghost" id="resetSettingsBtn">Restore Defaults</button>
+          </div>
+        </div>
+
+        <!-- Cashier & Honest-Edge Info -->
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head compact"><h2>Cashier &amp; Funds</h2></div>
+            <p class="muted">Deposits and withdrawals always happen on Deriv's official regulated cashier — never through third-party API tokens.</p>
+            <a class="btn" href="https://app.deriv.com/cashier/deposit" target="_blank" rel="noopener" style="margin-top:10px;display:inline-flex;">Open Official Deriv Cashier ↗</a>
+          </div>
+          <div class="panel">
+            <div class="panel-head compact"><h2>Honest Edge Note</h2></div>
+            <p class="muted">Synthetic indices are RNG-driven. This desk measures short-window deviations with Bayesian shrinkage, z-scores, walk-forward splits, and payout-adjusted EV so you have consistent entry &amp; no-trade rules. Always test on Demo.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (matches Stitch *_mobile screens) -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <button class="m-tab active" data-view="hub"><span>⌂</span><small>Hub</small></button>
+      <button class="m-tab" data-view="markets"><span>▤</span><small>Markets</small></button>
+      <button class="m-tab" data-view="terminal"><span>⚡</span><small>Terminal</small></button>
+      <button class="m-tab" data-view="bots"><span>⚙</span><small>Bots</small></button>
+      <button class="m-tab" data-view="analytics"><span>◔</span><small>Stats</small></button>
+      <button class="m-tab" data-view="settings"><span>☰</span><small>More</small></button>
+    </nav>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
