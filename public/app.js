@@ -125,13 +125,13 @@
     setPin(candidate);
     $('pinErr').textContent = 'Checking PIN…';
     try {
-      await api(`/api/account?mode=${S.mode}`);
+      await api('/api/config?checkPin=1');
       $('pinModal').hidden = true;
       toast('Desk Unlocked', 'PIN accepted for this browser session.');
       loadAccount();
     } catch (err) {
       setPin('');
-      $('pinErr').textContent = 'Incorrect PIN. Try again.';
+      $('pinErr').textContent = err.message || 'Incorrect PIN. Try again.';
     }
   };
 
@@ -245,6 +245,14 @@
     try {
       S.config = await api('/api/config');
       $('aCap').textContent = `$${Number(S.config.maxStake).toFixed(2)}`;
+      if (!S.config.modes.demo && S.config.modes.real && S.config.allowReal) {
+        S.mode = 'real';
+        document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === 'real'));
+        $('balanceLabel').textContent = 'REAL BALANCE';
+        $('tMode').textContent = 'Real';
+        $('ticketModePill').textContent = 'REAL';
+        $('ticketModePill').className = 'pill bad';
+      }
       if (S.config.pinRequired) {
         $('lockBtn').hidden = false;
         if (!getPin()) openPinModal();
