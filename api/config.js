@@ -12,5 +12,6 @@ module.exports = (req, res) => json(res, 200, {
     demo: !!process.env.DERIV_DEMO_TOKEN,
     real: !!process.env.DERIV_REAL_TOKEN
   },
-  maxStake: Number(process.env.MAX_STAKE) || 5
+  maxStake: Number(process.env.MAX_STAKE) || 5,
+  pinRequired: !!(process.env.SITE_PIN || '').trim()
 });

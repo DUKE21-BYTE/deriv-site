@@ -1,10 +1,11 @@
 'use strict';
-const { json, body } = require('../lib/http');
+const { json, body, requirePin } = require('../lib/http');
 const { buy } = require('../lib/deriv');
 const engine = require('../lib/engine');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return json(res, 405, { error: 'POST required' });
+  if (!requirePin(req, res)) return;
   let b;
   try { b = await body(req); } catch (e) { return json(res, 400, { error: e.message }); }
 

@@ -47,6 +47,7 @@
           <strong class="mono" id="balance">—</strong>
         </div>
 
+        <button class="icon-btn" id="lockBtn" title="Lock / Enter PIN" hidden>🔒</button>
         <button class="icon-btn" id="themeBtn" title="Toggle Dark / Light">◐</button>
       </div>
     </header>
@@ -557,6 +558,23 @@
       <button class="m-tab" data-view="analytics"><span>◔</span><small>Stats</small></button>
       <button class="m-tab" data-view="settings"><span>☰</span><small>More</small></button>
     </nav>
+
+    <!-- Personal Site PIN Lock Modal -->
+    <div class="pin-backdrop" id="pinModal" hidden>
+      <div class="panel pin-card">
+        <span class="kicker">PERSONAL DESK LOCK</span>
+        <h2>Enter Site PIN</h2>
+        <p class="muted">Protected by backend <code>SITE_PIN</code>. Public market charts stay visible, while account balance and order execution require your PIN.</p>
+        <form id="pinForm">
+          <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter your SITE_PIN…" required />
+          <p class="tiny neg" id="pinErr"></p>
+          <div class="pin-actions">
+            <button type="button" class="btn ghost" id="pinCancelBtn">View Public Only</button>
+            <button type="submit" class="btn primary">Unlock Desk</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script src="engine.js"></script>

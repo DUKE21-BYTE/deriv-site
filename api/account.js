@@ -1,8 +1,9 @@
 'use strict';
-const { json } = require('../lib/http');
+const { json, requirePin } = require('../lib/http');
 const { authorize } = require('../lib/deriv');
 
 module.exports = async (req, res) => {
+  if (!requirePin(req, res)) return;
   const queryMode = req.query && req.query.mode
     ? req.query.mode
     : new URL(req.url || '/', 'http://localhost').searchParams.get('mode');

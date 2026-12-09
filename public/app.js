@@ -95,15 +95,62 @@
   };
 
   /* ---------------- Utilities ---------------- */
+  const PIN_KEY = 'dc_site_pin';
+  function getPin() { try { return sessionStorage.getItem(PIN_KEY) || ''; } catch { return ''; } }
+  function setPin(v) { try { if (v) sessionStorage.setItem(PIN_KEY, v); else sessionStorage.removeItem(PIN_KEY); } catch {} }
+
+  function openPinModal(errMsg = '') {
+    $('pinErr').textContent = errMsg;
+    $('pinInput').value = '';
+    $('pinModal').hidden = false;
+    setTimeout(() => $('pinInput').focus(), 40);
+  }
+
+  $('pinCancelBtn').onclick = () => { $('pinModal').hidden = true; };
+  $('lockBtn').onclick = () => {
+    if (getPin()) {
+      setPin('');
+      $('balance').textContent = 'Locked';
+      $('hubAcctBalance').textContent = 'Locked';
+      $('hubAcctMeta').textContent = 'Click 🔒 to unlock with your SITE_PIN';
+      toast('Desk Locked', 'Session PIN cleared.');
+    } else {
+      openPinModal();
+    }
+  };
+  $('pinForm').onsubmit = async e => {
+    e.preventDefault();
+    const candidate = $('pinInput').value.trim();
+    if (!candidate) return;
+    setPin(candidate);
+    $('pinErr').textContent = 'Checking PIN…';
+    try {
+      await api(`/api/account?mode=${S.mode}`);
+      $('pinModal').hidden = true;
+      toast('Desk Unlocked', 'PIN accepted for this browser session.');
+      loadAccount();
+    } catch (err) {
+      setPin('');
+      $('pinErr').textContent = 'Incorrect PIN. Try again.';
+    }
+  };
+
   async function api(path, opts = {}) {
-    const init = { ...opts };
+    const headers = { ...(opts.headers || {}) };
+    const pin = getPin();
+    if (pin) headers['X-Site-Pin'] = pin;
+    const init = { ...opts, headers };
     if (opts.body && typeof opts.body !== 'string') {
       init.body = JSON.stringify(opts.body);
-      init.headers = { 'Content-Type': 'application/json' };
+      init.headers['Content-Type'] = 'application/json';
     }
     const r = await fetch(path, init);
     let d;
     try { d = await r.json(); } catch { d = { error: 'Invalid server response' }; }
+    if (r.status === 401 && d.pinRequired) {
+      openPinModal('Enter your SITE_PIN to continue.');
+      throw new Error(d.error || 'PIN required');
+    }
     if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
     return d;
   }
@@ -198,9 +245,13 @@
     try {
       S.config = await api('/api/config');
       $('aCap').textContent = `$${Number(S.config.maxStake).toFixed(2)}`;
+      if (S.config.pinRequired) {
+        $('lockBtn').hidden = false;
+        if (!getPin()) openPinModal();
+      }
       populateMarketSelects();
       renderMarketsGrid();
-      await loadAccount();
+      if (!S.config.pinRequired || getPin()) await loadAccount();
     } catch (e) {
       toast('Backend Offline', e.message, true);
     }
